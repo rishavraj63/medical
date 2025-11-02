@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Health Records - Migrant Workers</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Page (shown on load) -->
+        <div id="login-page" class="page active">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="logo">
+                        <svg viewBox="0 0 40 40" class="logo-icon">
+                            <rect x="8" y="8" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" rx="4"/>
+                            <path d="M14 14l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <h1>HealthLink</h1>
+                    </div>
+                    <p class="subtitle">Digital Health Records for Migrant Workers</p>
+                    
+                    <form id="login-form" class="form">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="role">I am a:</label>
+                            <select id="role" name="role" required>
+                                <option value="">Select your role</option>
+                                <option value="worker">Migrant Worker</option>
+                                <option value="doctor">Doctor</option>
+                                <option value="admin">Government Administrator</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    </form>
+
+                    <p class="login-footer">Don't have an account? <a href="#" class="link">Register here</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Worker Dashboard -->
+        <div id="worker-page" class="page">
+            <nav class="navbar">
+                <div class="navbar-container">
+                    <div class="navbar-brand">
+                        <svg viewBox="0 0 40 40" class="logo-icon-small">
+                            <rect x="8" y="8" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" rx="4"/>
+                            <path d="M14 14l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>HealthLink</span>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="#" class="nav-link active">Dashboard</a></li>
+                        <li><a href="#" class="nav-link">Health Records</a></li>
+                        <li><a href="#" class="nav-link">Schemes</a></li>
+                        <li><a href="#" class="nav-link">Chat Assistant</a></li>
+                        <li><a href="#" class="nav-link">Profile</a></li>
+                    </ul>
+                    <button class="btn-logout" onclick="logout()">Sign Out</button>
+                </div>
+            </nav>
+
+            <main class="dashboard-container">
+                <header class="dashboard-header">
+                    <div>
+                        <h1>Welcome, Rajesh Kumar</h1>
+                        <p class="text-muted">ABHA ID: 345-678-9012</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary">Settings</button>
+                    </div>
+                </header>
+
+                <!-- Health Stats Cards -->
+                <section class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Blood Pressure</h3>
+                            <span class="badge badge-success">Normal</span>
+                        </div>
+                        <div class="card-value">120/80</div>
+                        <p class="card-meta">Last updated: 2 days ago</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>BMI</h3>
+                            <span class="badge badge-success">Healthy</span>
+                        </div>
+                        <div class="card-value">22.5</div>
+                        <p class="card-meta">Last updated: 1 week ago</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Vaccination Status</h3>
+                            <span class="badge badge-warning">Pending</span>
+                        </div>
+                        <div class="card-value">2 of 3</div>
+                        <p class="card-meta">Next due: 30 days</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Last Consultation</h3>
+                            <span class="badge badge-info">Completed</span>
+                        </div>
+                        <div class="card-value">Dr. Patel</div>
+                        <p class="card-meta">3 weeks ago</p>
+                    </div>
+                </section>
+
+                <!-- Recent Activity -->
+                <section class="activity-section">
+                    <h2>Recent Medical History</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon emergency">📋</div>
+                            <div class="activity-content">
+                                <h4>Consultation Report</h4>
+                                <p>General checkup with Dr. Patel - No issues found</p>
+                                <span class="time">November 2, 2024</span>
+                            </div>
+                            <a href="#" class="btn btn-outline btn-sm">View</a>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon test">🧪</div>
+                            <div class="activity-content">
+                                <h4>Lab Test Results</h4>
+                                <p>Blood test - All parameters normal</p>
+                                <span class="time">October 28, 2024</span>
+                            </div>
+                            <a href="#" class="btn btn-outline btn-sm">View</a>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon medicine">💊</div>
+                            <div class="activity-content">
+                                <h4>Prescription Issued</h4>
+                                <p>Multivitamin supplements for 30 days</p>
+                                <span class="time">October 25, 2024</span>
+                            </div>
+                            <a href="#" class="btn btn-outline btn-sm">View</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Linked Schemes -->
+                <section class="schemes-section">
+                    <h2>Linked Social Security Schemes</h2>
+                    <div class="schemes-grid">
+                        <div class="scheme-card">
+                            <h4>ABHA ID</h4>
+                            <p class="scheme-id">345-678-9012</p>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="scheme-card">
+                            <h4>ESIC Insurance</h4>
+                            <p class="scheme-id">ESI/2024/KA/12345</p>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="scheme-card">
+                            <h4>PMJAY Coverage</h4>
+                            <p class="scheme-id">PMJAY/KA/98765</p>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="scheme-card">
+                            <h4>EPFO Account</h4>
+                            <p class="scheme-id">EPFO/12345678</p>
+                            <span class="badge badge-warning">Pending</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Doctor Module -->
+        <div id="doctor-page" class="page">
+            <nav class="navbar">
+                <div class="navbar-container">
+                    <div class="navbar-brand">
+                        <svg viewBox="0 0 40 40" class="logo-icon-small">
+                            <rect x="8" y="8" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" rx="4"/>
+                            <path d="M14 14l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>HealthLink</span>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="#" class="nav-link active">Patient Search</a></li>
+                        <li><a href="#" class="nav-link">Add Diagnosis</a></li>
+                        <li><a href="#" class="nav-link">Upload Prescriptions</a></li>
+                        <li><a href="#" class="nav-link">Disease Tracking</a></li>
+                    </ul>
+                    <button class="btn-logout" onclick="logout()">Sign Out</button>
+                </div>
+            </nav>
+
+            <main class="dashboard-container">
+                <header class="dashboard-header">
+                    <div>
+                        <h1>Doctor Portal</h1>
+                        <p class="text-muted">Dr. Rajesh Patel - Registered Medical Practitioner</p>
+                    </div>
+                </header>
+
+                <!-- Patient Search -->
+                <section class="search-section">
+                    <h2>Search Patient Records</h2>
+                    <div class="search-form">
+                        <input type="text" placeholder="Search by ABHA ID, Aadhaar, or Phone Number" class="search-input">
+                        <button class="btn btn-primary">Search</button>
+                    </div>
+                </section>
+
+                <!-- Patient List -->
+                <section class="patients-section">
+                    <h2>Recent Patients</h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>ABHA ID</th>
+                                    <th>Last Visit</th>
+                                    <th>Condition</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Rajesh Kumar</td>
+                                    <td>345-678-9012</td>
+                                    <td>Nov 2, 2024</td>
+                                    <td>General Checkup</td>
+                                    <td><button class="btn btn-outline btn-sm">View Record</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Priya Sharma</td>
+                                    <td>456-789-0123</td>
+                                    <td>Nov 1, 2024</td>
+                                    <td>Fever & Cough</td>
+                                    <td><button class="btn btn-outline btn-sm">View Record</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Amit Singh</td>
+                                    <td>567-890-1234</td>
+                                    <td>Oct 28, 2024</td>
+                                    <td>Diabetes Management</td>
+                                    <td><button class="btn btn-outline btn-sm">View Record</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="quick-actions-section">
+                    <h2>Quick Actions</h2>
+                    <div class="actions-grid">
+                        <div class="action-card">
+                            <h3>📋 Add Diagnosis</h3>
+                            <p>Record new diagnosis and treatment notes</p>
+                            <button class="btn btn-secondary">Start</button>
+                        </div>
+                        <div class="action-card">
+                            <h3>📄 Upload Prescription</h3>
+                            <p>Upload PDF or image of prescription</p>
+                            <button class="btn btn-secondary">Upload</button>
+                        </div>
+                        <div class="action-card">
+                            <h3>🔐 Verify Identity</h3>
+                            <p>Verify patient using digital signature or QR</p>
+                            <button class="btn btn-secondary">Verify</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-page" class="page">
+            <nav class="navbar">
+                <div class="navbar-container">
+                    <div class="navbar-brand">
+                        <svg viewBox="0 0 40 40" class="logo-icon-small">
+                            <rect x="8" y="8" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" rx="4"/>
+                            <path d="M14 14l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>HealthLink</span>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="#" class="nav-link active">Analytics</a></li>
+                        <li><a href="#" class="nav-link">Scheme Monitoring</a></li>
+                        <li><a href="#" class="nav-link">Disease Tracking</a></li>
+                        <li><a href="#" class="nav-link">Reports</a></li>
+                    </ul>
+                    <button class="btn-logout" onclick="logout()">Sign Out</button>
+                </div>
+            </nav>
+
+            <main class="dashboard-container">
+                <header class="dashboard-header">
+                    <div>
+                        <h1>Government Analytics Dashboard</h1>
+                        <p class="text-muted">Health Surveillance System for Migrant Workers</p>
+                    </div>
+                </header>
+
+                <!-- Key Metrics -->
+                <section class="metrics-grid">
+                    <div class="metric-card">
+                        <h4>Total Registered Workers</h4>
+                        <div class="metric-value">45,230</div>
+                        <p class="metric-change">↑ 12% from last month</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Active Doctors</h4>
+                        <div class="metric-value">1,245</div>
+                        <p class="metric-change">↑ 8% from last month</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Hospital Partners</h4>
+                        <div class="metric-value">523</div>
+                        <p class="metric-change">↑ 5% from last month</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Scheme Linkages</h4>
+                        <div class="metric-value">38,450</div>
+                        <p class="metric-change">↑ 18% from last month</p>
+                    </div>
+                </section>
+
+                <!-- Disease Tracking -->
+                <section class="disease-tracking">
+                    <h2>Top Health Issues by Region</h2>
+                    <div class="chart-container">
+                        <div class="chart-bar">
+                            <div class="bar-label">Respiratory Issues</div>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 78%"></div>
+                            </div>
+                            <div class="bar-value">12,450 cases</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar-label">Hypertension</div>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 65%"></div>
+                            </div>
+                            <div class="bar-value">10,230 cases</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar-label">Diabetes</div>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 52%"></div>
+                            </div>
+                            <div class="bar-value">8,120 cases</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar-label">Infections</div>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 45%"></div>
+                            </div>
+                            <div class="bar-value">6,890 cases</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Scheme Monitoring -->
+                <section class="scheme-monitoring">
+                    <h2>Social Security Scheme Coverage</h2>
+                    <div class="scheme-table">
+                        <div class="scheme-row header">
+                            <div class="scheme-name">Scheme Name</div>
+                            <div class="scheme-coverage">Workers Linked</div>
+                            <div class="scheme-status">Status</div>
+                        </div>
+                        <div class="scheme-row">
+                            <div class="scheme-name">ABHA ID</div>
+                            <div class="scheme-coverage">38,450</div>
+                            <div class="scheme-status"><span class="badge badge-success">Active</span></div>
+                        </div>
+                        <div class="scheme-row">
+                            <div class="scheme-name">ESIC Insurance</div>
+                            <div class="scheme-coverage">32,120</div>
+                            <div class="scheme-status"><span class="badge badge-success">Active</span></div>
+                        </div>
+                        <div class="scheme-row">
+                            <div class="scheme-name">PMJAY Coverage</div>
+                            <div class="scheme-coverage">29,890</div>
+                            <div class="scheme-status"><span class="badge badge-success">Active</span></div>
+                        </div>
+                        <div class="scheme-row">
+                            <div class="scheme-name">EPFO Account</div>
+                            <div class="scheme-coverage">15,340</div>
+                            <div class="scheme-status"><span class="badge badge-warning">Pending</span></div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
